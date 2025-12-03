@@ -252,8 +252,6 @@
             }
 
             saveForm() {
-                let saveconf = confirm("Вы действительно хотите сохранить изменения?")
-            if(saveconf){
                 console.log("Saved! ")
                 this.currentUser.name.first = this.form.firstName.value;
                 this.currentUser.name.last = this.form.lastName.value;
@@ -261,14 +259,15 @@
                 this.currentUser.balance = this.form.balance.value;
                 this.currentUser.email = this.form.email.value;
                 this.currentUser.age = this.form.age.value
-                console.table( this.currentUser)
+                console.table(this.currentUser)
             }
-             else{
-                console.log("no info")
-            }
-            }
+            
             resetForm(){
-                this.form.reset()
+                let resetButton=document.querySelector("#resetButton")
+                resetButton.addEventListener("click", function () {
+                    formService.resetForm()
+                    listService.deselectAll()
+                })
             }
         }
         
